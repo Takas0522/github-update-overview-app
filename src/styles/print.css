@@ -1,0 +1,63 @@
+/* Print styles for GitHub Update Overview App */
+
+@media print {
+  /* 16:9 aspect ratio (default) */
+  @page {
+    size: 297mm 167mm landscape;
+    margin: 10mm;
+  }
+
+  /* Note: @page pseudo-selectors are not widely supported
+     4:3 ratio handled via body classes instead */
+
+  /* Hide non-print elements */
+  header,
+  nav,
+  .no-print,
+  .filter-bar,
+  button:not(.print-button) {
+    display: none !important;
+  }
+
+  /* Page breaks */
+  .print-long {
+    page-break-before: always;
+    page-break-after: always;
+    page-break-inside: avoid;
+  }
+
+  .print-short {
+    page-break-inside: avoid;
+  }
+
+  /* 2-column layout for SHORT type */
+  .print-short-container {
+    column-count: 2;
+    column-gap: 20px;
+  }
+
+  /* Page header/footer */
+  @page {
+    @top-right {
+      content: counter(page) ' / ' counter(pages);
+    }
+    @bottom-center {
+      content: 'GitHub Update Overview - ' attr(data-date);
+    }
+  }
+
+  /* Optimize for print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  a[href]:after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
+  }
+}

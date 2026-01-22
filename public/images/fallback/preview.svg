@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" fill="#e0f2fe"/>
+  <path d="M100 50c-27.614 0-50 22.386-50 50s22.386 50 50 50 50-22.386 50-50-22.386-50-50-50zm0 10c22.091 0 40 17.909 40 40s-17.909 40-40 40-40-17.909-40-40 17.909-40 40-40z" fill="#0284c7"/>
+  <circle cx="100" cy="100" r="20" fill="#0284c7"/>
+  <text x="100" y="180" font-family="Arial" font-size="14" fill="#0369a1" text-anchor="middle">Preview</text>
+</svg>

@@ -15,10 +15,10 @@
 
 ## Path Conventions
 
-- **Source**: `github-update-overview-app/src/`
-- **Content**: `github-update-overview-app/content/updates/`
-- **Tests**: `github-update-overview-app/tests/`
-- **Config**: `github-update-overview-app/` (root)
+- **Source**: `src/` (リポジトリルート基準)
+- **Content**: `content/updates/`
+- **Tests**: `tests/`
+- **Config**: リポジトリルート
 
 ---
 
@@ -26,15 +26,15 @@
 
 **Purpose**: プロジェクト構造の作成と基本設定
 
-- [ ] T001 Create project structure with pnpm and Next.js 14+ App Router in `github-update-overview-app/`
-- [ ] T002 [P] Configure TypeScript in `github-update-overview-app/tsconfig.json`
-- [ ] T003 [P] Configure Tailwind CSS in `github-update-overview-app/tailwind.config.js`
-- [ ] T004 [P] Configure ESLint and Prettier in `github-update-overview-app/.eslintrc.json` and `github-update-overview-app/.prettierrc`
-- [ ] T005 [P] Configure Vitest in `github-update-overview-app/vitest.config.ts`
-- [ ] T006 [P] Configure Next.js for static export in `github-update-overview-app/next.config.js`
-- [ ] T007 [P] Create global styles in `github-update-overview-app/src/styles/globals.css`
-- [ ] T008 [P] Create print styles in `github-update-overview-app/src/styles/print.css`
-- [ ] T009 Create root layout in `github-update-overview-app/src/app/layout.tsx`
+- [x] T001 Create project structure with pnpm and Next.js 14+ App Router
+- [x] T002 [P] Configure TypeScript in `tsconfig.json`
+- [x] T003 [P] Configure Tailwind CSS in `tailwind.config.js`
+- [x] T004 [P] Configure ESLint and Prettier in `.eslintrc.json` and `.prettierrc`
+- [x] T005 [P] Configure Vitest in `vitest.config.ts`
+- [x] T006 [P] Configure Next.js for static export in `next.config.js`
+- [x] T007 [P] Create global styles in `src/styles/globals.css`
+- [x] T008 [P] Create print styles in `src/styles/print.css`
+- [x] T009 Create root layout in `src/app/layout.tsx`
 
 ---
 
@@ -44,16 +44,16 @@
 
 **⚠️ CRITICAL**: このフェーズ完了前にユーザーストーリーの実装は開始できません
 
-- [ ] T010 Create types and constants in `github-update-overview-app/src/lib/types.ts` (copy from contracts/api-types.ts)
-- [ ] T011 [P] Create constants with UPDATE_TYPE_DISPLAY and DISPLAY_TYPE_DISPLAY in `github-update-overview-app/src/lib/constants.ts`
-- [ ] T012 Create Markdown parser with unified/remark/rehype in `github-update-overview-app/src/lib/markdown.ts`
-- [ ] T013 [P] Create utility functions (date formatting, excerpt generation) in `github-update-overview-app/src/lib/utils.ts`
-- [ ] T014 [P] Create sample Markdown files in `github-update-overview-app/content/updates/` (2-3 sample files with different updateType/displayType)
-- [ ] T015 [P] Create fallback images (4 SVG files) in `github-update-overview-app/public/images/fallback/`
-- [ ] T016 [P] Create base UI components - Card in `github-update-overview-app/src/components/ui/Card.tsx`
-- [ ] T017 [P] Create base UI components - Badge in `github-update-overview-app/src/components/ui/Badge.tsx`
-- [ ] T018 [P] Create base UI components - Button in `github-update-overview-app/src/components/ui/Button.tsx`
-- [ ] T019 Create data fetching utilities (getAllUpdates, getUpdateBySlug) in `github-update-overview-app/src/lib/updates.ts`
+- [x] T010 Create types and constants in `src/lib/types.ts` (copy from contracts/api-types.ts)
+- [x] T011 [P] Create constants with UPDATE_TYPE_DISPLAY and DISPLAY_TYPE_DISPLAY in `src/lib/constants.ts`
+- [x] T012 Create Markdown parser with unified/remark/rehype in `src/lib/markdown.ts`
+- [x] T013 [P] Create utility functions (date formatting, excerpt generation) in `src/lib/utils.ts`
+- [x] T014 [P] Create sample Markdown files in `content/updates/` (2-3 sample files with different updateType/displayType)
+- [x] T015 [P] Create fallback images (4 SVG files) in `public/images/fallback/`
+- [x] T016 [P] Create base UI components - Card in `src/components/ui/Card.tsx`
+- [x] T017 [P] Create base UI components - Badge in `src/components/ui/Badge.tsx`
+- [x] T018 [P] Create base UI components - Button in `src/components/ui/Button.tsx`
+- [x] T019 Create data fetching utilities (getAllUpdates, getUpdateBySlug) in `src/lib/updates.ts`
 
 **Checkpoint**: 基盤完了 - ユーザーストーリーの実装開始可能
 
@@ -67,15 +67,15 @@
 
 ### Implementation for User Story 1
 
-- [ ] T020 [US1] Create UpdateCard component with updateType color/icon in `github-update-overview-app/src/components/UpdateCard.tsx`
-- [ ] T021 [US1] Create UpdateList component in `github-update-overview-app/src/components/UpdateList.tsx`
-- [ ] T022 [US1] Create empty state component in `github-update-overview-app/src/components/EmptyState.tsx`
-- [ ] T023 [US1] Implement list page (/) with SSG in `github-update-overview-app/src/app/page.tsx`
-- [ ] T024 [US1] Add date descending sort and updateType visual differentiation
-- [ ] T025 [US1] Add long title wrapping support (FR-008-1)
-- [ ] T026 [US1] Add aria-labels and keyboard navigation to UpdateCard
+- [x] T020 [US1] Create UpdateCard component with updateType color/icon in `src/components/UpdateCard.tsx`
+- [x] T021 [US1] Create UpdateList component in `src/components/UpdateList.tsx`
+- [x] T022 [US1] Create empty state component in `src/components/EmptyState.tsx`
+- [x] T023 [US1] Implement list page (/) with SSG in `src/app/page.tsx`
+- [x] T024 [US1] Add date descending sort and updateType visual differentiation
+- [x] T025 [US1] Add long title wrapping support (FR-008-1)
+- [x] T026 [US1] Add aria-labels and keyboard navigation to UpdateCard
 
-**Checkpoint**: User Story 1完了 - 一覧ページで更新情報がカード形式で表示される
+**Checkpoint**: ✅ User Story 1完了 - 一覧ページで更新情報がカード形式で表示される
 
 ---
 
@@ -87,18 +87,18 @@
 
 ### Implementation for User Story 2
 
-- [ ] T027 [US2] Create FilterContext for filter state management in `github-update-overview-app/src/lib/FilterContext.tsx`
-- [ ] T028 [US2] Create FilterBar component with updateType filter in `github-update-overview-app/src/components/FilterBar.tsx`
-- [ ] T029 [US2] Add tag filter to FilterBar
-- [ ] T030 [US2] Add date range filter (dateFrom, dateTo) to FilterBar
-- [ ] T031 [US2] Add keyword search to FilterBar
-- [ ] T032 [US2] Integrate FilterBar with list page in `github-update-overview-app/src/app/page.tsx`
-- [ ] T033 [US2] Sync filter state with URL query parameters using useSearchParams
-- [ ] T034 [US2] Add "no results" message when filter returns empty
-- [ ] T035 [US2] Add date validation (dateFrom <= dateTo)
-- [ ] T036 [US2] Add aria-labels and keyboard navigation to FilterBar
+- [x] T027 [US2] Create FilterContext for filter state management in `src/lib/FilterContext.tsx`
+- [x] T028 [US2] Create FilterBar component with updateType filter in `src/components/FilterBar.tsx`
+- [x] T029 [US2] Add tag filter to FilterBar
+- [x] T030 [US2] Add date range filter (dateFrom, dateTo) to FilterBar
+- [x] T031 [US2] Add keyword search to FilterBar
+- [x] T032 [US2] Integrate FilterBar with list page in `src/app/page.tsx`
+- [x] T033 [US2] Sync filter state with URL query parameters using useSearchParams
+- [x] T034 [US2] Add "no results" message when filter returns empty
+- [x] T035 [US2] Add date validation (dateFrom <= dateTo)
+- [x] T036 [US2] Add aria-labels and keyboard navigation to FilterBar
 
-**Checkpoint**: User Story 2完了 - フィルタリングで更新情報を絞り込める
+**Checkpoint**: ✅ User Story 2完了 - フィルタリングで更新情報を絞り込める
 
 ---
 
@@ -110,14 +110,16 @@
 
 ### Implementation for User Story 3
 
-- [ ] T037 [US3] Create UpdateDetail component in `github-update-overview-app/src/components/UpdateDetail.tsx`
-- [ ] T038 [US3] Add syntax highlighting for code blocks using rehype-highlight
-- [ ] T039 [US3] Configure external links to open in new tab (target="\_blank")
-- [ ] T040 [US3] Add image display with fallback for LONG type
-- [ ] T041 [US3] Create detail page ([slug]) with SSG in `github-update-overview-app/src/app/[slug]/page.tsx`
-- [ ] T042 [US3] Add generateStaticParams for all slugs
-- [ ] T043 [US3] Add prev/next navigation between updates
-- [ ] T044 [US3] Add back to list link
+- [x] T037 [US3] Create UpdateDetail component in `src/components/UpdateDetail.tsx`
+- [x] T038 [US3] Add syntax highlighting for code blocks using rehype-highlight
+- [x] T039 [US3] Configure external links to open in new tab (target="\_blank")
+- [x] T040 [US3] Add image display with fallback for LONG type
+- [x] T041 [US3] Create detail page ([slug]) with SSG in `src/app/[slug]/page.tsx`
+- [x] T042 [US3] Add generateStaticParams for all slugs
+- [x] T043 [US3] Add prev/next navigation between updates
+- [x] T044 [US3] Add back to list link
+
+**Checkpoint**: ✅ User Story 3完了 - 詳細ページでMarkdown本文が表示される
 
 **Checkpoint**: User Story 3完了 - 詳細ページでMarkdown本文が表示される
 

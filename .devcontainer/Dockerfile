@@ -1,4 +1,7 @@
-FROM mcr.microsoft.com/devcontainers/typescript-node:1-20
+FROM mcr.microsoft.com/devcontainers/typescript-node:1-22
+
+# Install pnpm globally
+RUN npm install -g pnpm@latest
 
 # Install uv package manager
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh

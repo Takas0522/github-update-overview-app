@@ -1,15 +1,39 @@
 // For format details, see https://aka.ms/devcontainer.json. For config options, see the
 // README at: https://github.com/devcontainers/templates/tree/main/src/typescript-node
 {
-	"name": "Node.js & TypeScript with UV",
-	// Using custom Dockerfile to properly install uv and specify-cli
+	"name": "GitHub Update Overview App - Next.js & TypeScript",
+	// Using custom Dockerfile to properly install uv, specify-cli and pnpm
 	"dockerFile": "Dockerfile",
 	"features": {
 		"ghcr.io/devcontainers/features/github-cli:1": {}
-	}
+	},
 
 	// Configure tool-specific properties.
-	// "customizations": {},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"dbaeumer.vscode-eslint",
+				"esbenp.prettier-vscode",
+				"bradlc.vscode-tailwindcss",
+				"unifiedjs.vscode-mdx"
+			],
+			"settings": {
+				"editor.defaultFormatter": "esbenp.prettier-vscode",
+				"editor.formatOnSave": true,
+				"editor.codeActionsOnSave": {
+					"source.fixAll.eslint": "explicit"
+				},
+				"typescript.tsdk": "node_modules/typescript/lib",
+				"typescript.enablePromptUseWorkspaceTsdk": true
+			}
+		}
+	},
+
+	// Post-create command to install dependencies
+	"postCreateCommand": "pnpm install || echo 'Run pnpm install manually after initializing Next.js project'",
+
+	// Forward ports for Next.js development server
+	"forwardPorts": [3000]
 
 	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
 	// "remoteUser": "root"

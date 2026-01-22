@@ -133,17 +133,17 @@
 
 ### Implementation for User Story 4
 
-- [ ] T045 [US4] Create PrintLayout component with 16:9/4:3 support in `github-update-overview-app/src/components/PrintLayout.tsx`
-- [ ] T046 [US4] Implement SHORT type 2-column layout in PrintLayout
-- [ ] T047 [US4] Implement LONG type 1-page layout in PrintLayout
-- [ ] T048 [US4] Handle mixed SHORT/LONG layout (FR-020)
-- [ ] T049 [US4] Create PrintPreview component in `github-update-overview-app/src/components/PrintPreview.tsx`
-- [ ] T050 [US4] Add page header/footer with page number and date
-- [ ] T051 [US4] Add automatic page break handling
-- [ ] T052 [US4] Create print page (/print) in `github-update-overview-app/src/app/print/page.tsx`
-- [ ] T053 [US4] Add print button to list and detail pages
+- [X] T045 [US4] Create PrintLayout component with 16:9/4:3 support in `github-update-overview-app/src/components/PrintLayout.tsx`
+- [X] T046 [US4] Implement SHORT type 2-column layout in PrintLayout
+- [X] T047 [US4] Implement LONG type 1-page layout in PrintLayout
+- [X] T048 [US4] Handle mixed SHORT/LONG layout (FR-020)
+- [X] T049 [US4] Create PrintPreview component in `github-update-overview-app/src/components/PrintPreview.tsx`
+- [X] T050 [US4] Add page header/footer with page number and date
+- [X] T051 [US4] Add automatic page break handling
+- [X] T052 [US4] Create print page (/print) in `github-update-overview-app/src/app/print/page.tsx`
+- [X] T053 [US4] Add print button to list and detail pages
 - [ ] T054 [US4] Add item selection for print (checkbox or multi-select)
-- [ ] T055 [US4] Add aspect ratio selector (16:9 / 4:3)
+- [X] T055 [US4] Add aspect ratio selector (16:9 / 4:3)
 
 **Checkpoint**: User Story 4完了 - 印刷プレビューとPDF出力が機能する
 

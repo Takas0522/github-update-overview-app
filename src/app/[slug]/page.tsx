@@ -26,9 +26,25 @@ export default async function UpdateDetailPage({ params }: PageProps) {
     <div className="min-h-screen bg-black">
       <header className="bg-gray-900 shadow-sm border-b border-gray-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <Link href="/" className="text-blue-400 hover:text-blue-300 text-sm font-medium">
-            ← 一覧に戻る
-          </Link>
+          <div className="flex items-center justify-between">
+            <Link href="/" className="text-blue-400 hover:text-blue-300 text-sm font-medium">
+              ← 一覧に戻る
+            </Link>
+            <Link
+              href={`/print?ids=${slug}`}
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-sm font-medium flex items-center gap-2 transition-colors"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
+                />
+              </svg>
+              印刷
+            </Link>
+          </div>
         </div>
       </header>
 

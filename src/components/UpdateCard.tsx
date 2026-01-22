@@ -48,7 +48,7 @@ export function UpdateCard({ item, onClick }: UpdateCardProps) {
               {formatDate(item.date)}
             </time>
           </div>
-          <h2 className="text-xl font-bold text-slate-100 break-words">{item.title}</h2>
+          <h2 className="text-xl font-bold text-slate-100 wrap-break-word">{item.title}</h2>
         </CardHeader>
         <CardContent>
           <p className="text-slate-300 line-clamp-3">{item.excerpt}</p>

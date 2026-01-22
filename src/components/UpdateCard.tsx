@@ -79,7 +79,7 @@ export function UpdateCard({ item, onClick }: UpdateCardProps) {
           <h2 className="text-xl font-bold text-slate-100 wrap-break-word">{item.title}</h2>
         </CardHeader>
         <CardContent>
-          <p className="text-slate-300 line-clamp-3">{item.excerpt}</p>
+          <p className={`text-slate-300 ${isLongType ? 'line-clamp-3' : ''}`}>{item.excerpt}</p>
           {item.tags && item.tags.length > 0 && (
             <div className="flex flex-wrap gap-1 mt-3">
               {item.tags.map((tag) => (

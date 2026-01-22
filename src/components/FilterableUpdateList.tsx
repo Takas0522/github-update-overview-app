@@ -83,7 +83,7 @@ export function FilterableUpdateList({
     return initialAggregations;
   }, [initialAggregations]);
 
-  // Get full detail data for filtered updates (only LONG displayType)
+  // Get full detail data for LONG type updates only
   const detailsData = useMemo(() => {
     return filteredUpdates
       .filter((summary) => summary.displayType === 'LONG')
@@ -147,7 +147,7 @@ export function FilterableUpdateList({
                 更新情報一覧
               </h2>
               <p className="text-gray-400 text-sm">
-                各更新情報の概要です。詳細タイプ（LONG）の情報は下部の詳細セクションでも確認できます。
+                各更新情報の概要です。詳細は下部の詳細セクションで確認できます。
               </p>
             </div>
             <UpdateList items={filteredUpdates} />
@@ -164,9 +164,7 @@ export function FilterableUpdateList({
                   <h2 id="details-heading" className="text-2xl font-bold text-white mb-2">
                     詳細情報
                   </h2>
-                  <p className="text-gray-400 text-sm">
-                    詳細タイプ（LONG）の更新情報の完全な内容です。
-                  </p>
+                  <p className="text-gray-400 text-sm">各更新情報の詳細内容です。</p>
                 </div>
                 <a
                   href="#main-content"

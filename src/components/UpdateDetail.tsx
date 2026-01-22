@@ -13,7 +13,10 @@ export function UpdateDetail({ update, showReferenceLink = true }: UpdateDetailP
   const imageSrc = update.image || updateTypeInfo.fallbackImage;
 
   return (
-    <article className="bg-gray-900 rounded-lg shadow-sm border border-gray-800 p-8">
+    <article
+      id={`detail-${update.slug}`}
+      className="bg-gray-900 rounded-lg shadow-sm border border-gray-800 p-8 scroll-mt-24"
+    >
       {/* Header */}
       <header className="mb-6">
         <div className="flex items-center gap-3 mb-4">

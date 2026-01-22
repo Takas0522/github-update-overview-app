@@ -83,9 +83,10 @@ export function FilterableUpdateList({
     return initialAggregations;
   }, [initialAggregations]);
 
-  // Get full detail data for filtered updates
+  // Get full detail data for filtered updates (only LONG displayType)
   const detailsData = useMemo(() => {
     return filteredUpdates
+      .filter((summary) => summary.displayType === 'LONG')
       .map((summary) => {
         return allUpdatesData.find((update) => update.slug === summary.slug)!;
       })
@@ -139,21 +140,34 @@ export function FilterableUpdateList({
             {filteredUpdates.length}件の更新情報が見つかりました
           </div>
 
-          {/* List Section */}
-          <section aria-labelledby="list-heading">
-            <h2 id="list-heading" className="text-2xl font-bold text-white mb-6">
-              更新情報一覧
-            </h2>
+          {/* List Section - Overview Cards */}
+          <section aria-labelledby="list-heading" className="mb-16">
+            <div className="mb-6">
+              <h2 id="list-heading" className="text-2xl font-bold text-white mb-2">
+                更新情報一覧
+              </h2>
+              <p className="text-gray-400 text-sm">
+                各更新情報の概要です。詳細タイプ（LONG）の情報は下部の詳細セクションでも確認できます。
+              </p>
+            </div>
             <UpdateList items={filteredUpdates} />
           </section>
 
-          {/* Details Section */}
+          {/* Divider - only show if there are LONG type updates */}
+          {detailsData.length > 0 && <div className="border-t border-gray-800 my-16"></div>}
+
+          {/* Details Section - Full Content (LONG type only) */}
           {detailsData.length > 0 && (
             <section aria-labelledby="details-heading" className="mt-16">
               <div className="flex items-center justify-between mb-8">
-                <h2 id="details-heading" className="text-2xl font-bold text-white">
-                  詳細情報
-                </h2>
+                <div>
+                  <h2 id="details-heading" className="text-2xl font-bold text-white mb-2">
+                    詳細情報
+                  </h2>
+                  <p className="text-gray-400 text-sm">
+                    詳細タイプ（LONG）の更新情報の完全な内容です。
+                  </p>
+                </div>
                 <a
                   href="#main-content"
                   className="px-4 py-2 text-sm text-blue-400 hover:text-blue-300 font-medium flex items-center gap-1"

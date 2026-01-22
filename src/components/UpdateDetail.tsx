@@ -5,9 +5,10 @@ import Image from 'next/image';
 
 interface UpdateDetailProps {
   update: UpdateItem;
+  showReferenceLink?: boolean;
 }
 
-export function UpdateDetail({ update }: UpdateDetailProps) {
+export function UpdateDetail({ update, showReferenceLink = true }: UpdateDetailProps) {
   const updateTypeInfo = UPDATE_TYPE_DISPLAY[update.updateType];
   const imageSrc = update.image || updateTypeInfo.fallbackImage;
 
@@ -61,7 +62,7 @@ export function UpdateDetail({ update }: UpdateDetailProps) {
       />
 
       {/* External Link */}
-      {update.url && (
+      {showReferenceLink && update.url && (
         <div className="mt-8 pt-6 border-t border-gray-800">
           <a
             href={update.url}

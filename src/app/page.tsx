@@ -1,10 +1,24 @@
-import { getAllUpdateSummaries, getAggregations } from '@/lib/updates';
+import { getAllUpdates, getAggregations } from '@/lib/updates';
 import { FilterableUpdateList } from '@/components/FilterableUpdateList';
 import Link from 'next/link';
 
 export default async function HomePage() {
-  const updates = await getAllUpdateSummaries();
-  const aggregations = await getAggregations(updates);
+  // Get full update data (not just summaries)
+  const updates = await getAllUpdates();
+  const summaries = updates.map(
+    ({ slug, title, date, updateType, displayType, url, tags, image, excerpt }) => ({
+      slug,
+      title,
+      date,
+      updateType,
+      displayType,
+      url,
+      tags,
+      image,
+      excerpt,
+    })
+  );
+  const aggregations = await getAggregations(summaries);
 
   return (
     <div className="min-h-screen bg-black">
@@ -34,7 +48,11 @@ export default async function HomePage() {
       </header>
 
       <main id="main-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <FilterableUpdateList initialUpdates={updates} initialAggregations={aggregations} />
+        <FilterableUpdateList
+          initialUpdates={summaries}
+          initialAggregations={aggregations}
+          allUpdatesData={updates}
+        />
       </main>
 
       <footer className="bg-gray-900 border-t border-gray-800 mt-16">

@@ -1,23 +1,29 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
-import { UpdateItemSummary, FilterState, Aggregations } from '@/lib/types';
+import { UpdateItemSummary, FilterState, Aggregations, UpdateItem } from '@/lib/types';
 import { FilterBar } from './FilterBar';
 import { UpdateList } from './UpdateList';
+import { UpdateDetail } from './UpdateDetail';
 
 interface FilterableUpdateListProps {
   initialUpdates: UpdateItemSummary[];
   initialAggregations: Aggregations;
+  allUpdatesData: UpdateItem[];
 }
 
 export function FilterableUpdateList({
   initialUpdates,
   initialAggregations,
+  allUpdatesData,
 }: FilterableUpdateListProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+
+  // Filter visibility state
+  const [isFilterVisible, setIsFilterVisible] = useState(true);
 
   // Initialize filters from URL params
   const [filters, setFilters] = useState<FilterState>(() => {
@@ -77,6 +83,15 @@ export function FilterableUpdateList({
     return initialAggregations;
   }, [initialAggregations]);
 
+  // Get full detail data for filtered updates
+  const detailsData = useMemo(() => {
+    return filteredUpdates
+      .map((summary) => {
+        return allUpdatesData.find((update) => update.slug === summary.slug)!;
+      })
+      .filter(Boolean);
+  }, [filteredUpdates, allUpdatesData]);
+
   // Sync filters with URL
   const handleFilterChange = (newFilters: FilterState) => {
     setFilters(newFilters);
@@ -109,6 +124,8 @@ export function FilterableUpdateList({
         filters={filters}
         aggregations={aggregations}
         onFilterChange={handleFilterChange}
+        isVisible={isFilterVisible}
+        onToggleVisibility={() => setIsFilterVisible(!isFilterVisible)}
       />
 
       {filteredUpdates.length === 0 ? (
@@ -117,12 +134,50 @@ export function FilterableUpdateList({
           <p className="text-slate-400 text-sm mt-2">フィルターを変更してみてください</p>
         </div>
       ) : (
-        <div aria-live="polite" aria-atomic="false" className="sr-only">
-          {filteredUpdates.length}件の更新情報が見つかりました
-        </div>
-      )}
+        <>
+          <div aria-live="polite" aria-atomic="false" className="sr-only">
+            {filteredUpdates.length}件の更新情報が見つかりました
+          </div>
 
-      <UpdateList items={filteredUpdates} />
+          {/* List Section */}
+          <section aria-labelledby="list-heading">
+            <h2 id="list-heading" className="text-2xl font-bold text-white mb-6">
+              更新情報一覧
+            </h2>
+            <UpdateList items={filteredUpdates} />
+          </section>
+
+          {/* Details Section */}
+          {detailsData.length > 0 && (
+            <section aria-labelledby="details-heading" className="mt-16">
+              <div className="flex items-center justify-between mb-8">
+                <h2 id="details-heading" className="text-2xl font-bold text-white">
+                  詳細情報
+                </h2>
+                <a
+                  href="#main-content"
+                  className="px-4 py-2 text-sm text-blue-400 hover:text-blue-300 font-medium flex items-center gap-1"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 10l7-7m0 0l7 7m-7-7v18"
+                    />
+                  </svg>
+                  トップに戻る
+                </a>
+              </div>
+              <div className="space-y-12">
+                {detailsData.map((update) => (
+                  <UpdateDetail key={update.slug} update={update} />
+                ))}
+              </div>
+            </section>
+          )}
+        </>
+      )}
     </>
   );
 }

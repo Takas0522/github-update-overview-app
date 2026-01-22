@@ -142,10 +142,10 @@
 - [x] T051 [US4] Add automatic page break handling
 - [x] T052 [US4] Create print page (/print) in `github-update-overview-app/src/app/print/page.tsx`
 - [x] T053 [US4] Add print button to list and detail pages
-- [ ] T054 [US4] Add item selection for print (checkbox or multi-select)
+- [x] T054 [US4] Add item selection for print (checkbox or multi-select)
 - [x] T055 [US4] Add aspect ratio selector (16:9 / 4:3)
 
-**Checkpoint**: User Story 4完了 - 印刷プレビューとPDF出力が機能する
+**Checkpoint**: ✅ User Story 4完了 - 印刷プレビューとPDF出力が機能する
 
 ---
 
@@ -233,13 +233,13 @@
 
 ### User Story Dependencies
 
-| Story                | Depends On                               | Can Start After           |
-| -------------------- | ---------------------------------------- | ------------------------- |
-| US1 (一覧表示)       | Foundational                             | Phase 2                   |
-| US2 (フィルタリング) | US1 (UpdateListを拡張)                   | Phase 3                   |
-| US3 (詳細表示)       | US1 (同一ページに統合)                   | Phase 3 (US1完了後)       |
-| US4 (印刷)           | US1, US3 (カード/詳細データ必要)         | Phase 3, 5                |
-| US5 (レスポンシブ)   | US1, US2, US3 (2列レイアウト対応)        | Phase 5                   |
+| Story                | Depends On                        | Can Start After     |
+| -------------------- | --------------------------------- | ------------------- |
+| US1 (一覧表示)       | Foundational                      | Phase 2             |
+| US2 (フィルタリング) | US1 (UpdateListを拡張)            | Phase 3             |
+| US3 (詳細表示)       | US1 (同一ページに統合)            | Phase 3 (US1完了後) |
+| US4 (印刷)           | US1, US3 (カード/詳細データ必要)  | Phase 3, 5          |
+| US5 (レスポンシブ)   | US1, US2, US3 (2列レイアウト対応) | Phase 5             |
 
 ### Parallel Opportunities
 
@@ -316,20 +316,20 @@ Task: T019 "Create data fetching utilities"
 
 ### Task Count Summary
 
-| Phase     | Tasks  | Description                     |
-| --------- | ------ | ------------------------------- |
-| Phase 1   | 9      | Setup                           |
-| Phase 2   | 10     | Foundational                    |
-| Phase 3   | 7      | US1: 一覧表示（2列レイアウト）  |
-| Phase 4   | 11     | US2: フィルタリング（表示切替） |
-| Phase 5   | 9      | US3: 詳細表示（統合・参照リンク）|
-| Phase 6   | 11     | US4: 印刷                       |
-| Phase 7   | 7      | US5: レスポンシブ               |
-| Phase 8   | 5      | Performance                     |
-| Phase 9   | 6      | Accessibility                   |
-| Phase 10  | 5      | CI/CD                           |
-| Phase 11  | 5      | Polish                          |
-| **Total** | **85** |                                 |
+| Phase     | Tasks  | Description                       |
+| --------- | ------ | --------------------------------- |
+| Phase 1   | 9      | Setup                             |
+| Phase 2   | 10     | Foundational                      |
+| Phase 3   | 7      | US1: 一覧表示（2列レイアウト）    |
+| Phase 4   | 11     | US2: フィルタリング（表示切替）   |
+| Phase 5   | 9      | US3: 詳細表示（統合・参照リンク） |
+| Phase 6   | 11     | US4: 印刷                         |
+| Phase 7   | 7      | US5: レスポンシブ                 |
+| Phase 8   | 5      | Performance                       |
+| Phase 9   | 6      | Accessibility                     |
+| Phase 10  | 5      | CI/CD                             |
+| Phase 11  | 5      | Polish                            |
+| **Total** | **85** |                                   |
 
 ---
 

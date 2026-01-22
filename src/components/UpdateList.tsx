@@ -11,8 +11,8 @@ interface UpdateListProps {
 export function UpdateList({ items, isLoading, emptyMessage, onItemClick }: UpdateListProps) {
   if (isLoading) {
     return (
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" role="status" aria-live="polite">
-        {[1, 2, 3, 4, 5, 6].map((i) => (
+      <div className="grid gap-6 md:grid-cols-2" role="status" aria-live="polite">
+        {[1, 2, 3, 4].map((i) => (
           <div key={i} className="animate-pulse">
             <div className="h-48 bg-gray-200 rounded-lg"></div>
           </div>
@@ -36,7 +36,7 @@ export function UpdateList({ items, isLoading, emptyMessage, onItemClick }: Upda
   }
 
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" role="feed" aria-label="更新情報一覧">
+    <div className="grid gap-6 md:grid-cols-2" role="feed" aria-label="更新情報一覧">
       {items.map((item) => (
         <UpdateCard key={item.slug} item={item} onClick={onItemClick} />
       ))}

@@ -15,7 +15,8 @@
 				"dbaeumer.vscode-eslint",
 				"esbenp.prettier-vscode",
 				"bradlc.vscode-tailwindcss",
-				"unifiedjs.vscode-mdx"
+				"unifiedjs.vscode-mdx",
+				"bierner.markdown-mermaid"
 			],
 			"settings": {
 				"editor.defaultFormatter": "esbenp.prettier-vscode",

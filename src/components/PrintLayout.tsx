@@ -87,7 +87,10 @@ function PrintItem({ update, type }: PrintItemProps) {
       />
 
       {update.url && type === 'long' && (
-        <div className="print-item-url" style={{ marginTop: '4mm', fontSize: '8pt', color: '#555' }}>
+        <div
+          className="print-item-url"
+          style={{ marginTop: '4mm', fontSize: '8pt', color: '#555' }}
+        >
           URL: {update.url}
         </div>
       )}

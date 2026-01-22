@@ -134,11 +134,11 @@ pnpm typecheck
 |---------|------|
 | `src/lib/types.ts` | 型定義 |
 | `src/lib/markdown.ts` | Markdownパース処理 |
-| `src/components/UpdateCard.tsx` | 更新情報カードコンポーネント |
-| `src/components/FilterBar.tsx` | フィルターバーコンポーネント |
+| `src/components/UpdateCard.tsx` | 更新情報カードコンポーネント（2列レイアウト） |
+| `src/components/UpdateDetail.tsx` | 更新情報詳細コンポーネント（参照リンク表示） |
+| `src/components/FilterBar.tsx` | フィルターバーコンポーネント（表示切り替え機能） |
 | `src/components/PrintLayout.tsx` | 印刷レイアウトコンポーネント |
-| `src/app/page.tsx` | 一覧ページ |
-| `src/app/[slug]/page.tsx` | 詳細ページ |
+| `src/app/page.tsx` | 一覧+詳細統合ページ |
 | `src/app/print/page.tsx` | 印刷ページ |
 
 ---
@@ -150,17 +150,30 @@ pnpm typecheck
 ```tsx
 import { UpdateCard } from '@/components/UpdateCard';
 
-// 使用例
-<UpdateCard
-  item={{
-    slug: '2026-01-22-example',
-    title: 'Example Update',
-    date: '2026-01-22',
-    updateType: 'PUBLIC_PREVIEW',
-    displayType: 'SHORT',
-    excerpt: 'This is an excerpt...',
-  }}
-  onClick={(slug) => router.push(`/${slug}`)}
+// 使用例（2列グリッドレイアウト）
+<div className="grid grid-cols-2 gap-4">
+  <UpdateCard
+    item={{
+      slug: '2026-01-22-example',
+      title: 'Example Update',
+      date: '2026-01-22',
+      updateType: 'PUBLIC_PREVIEW',
+      displayType: 'SHORT',
+      excerpt: 'This is an excerpt...',
+    }}
+  />
+</div>
+```
+
+### UpdateDetail
+
+```tsx
+import { UpdateDetail } from '@/components/UpdateDetail';
+
+// 使用例（参照リンク表示あり）
+<UpdateDetail
+  item={fullUpdateItem}
+  showReferenceLink={true}
 />
 ```
 
@@ -169,11 +182,12 @@ import { UpdateCard } from '@/components/UpdateCard';
 ```tsx
 import { FilterBar } from '@/components/FilterBar';
 
-// 使用例
+// 使用例（表示切り替え機能付き）
 <FilterBar
   filters={currentFilters}
   aggregations={aggregations}
   onFilterChange={(newFilters) => setFilters(newFilters)}
+  onToggleVisibility={() => setIsVisible(!isVisible)}
 />
 ```
 

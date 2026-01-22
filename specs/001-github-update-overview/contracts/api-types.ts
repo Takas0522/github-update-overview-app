@@ -111,6 +111,8 @@ export interface FilterState {
   dateTo: string | null;
   /** 検索キーワード */
   searchQuery: string;
+  /** フィルターバーの表示/非表示状態 */
+  isFilterVisible: boolean;
 }
 
 /**
@@ -232,6 +234,30 @@ export interface FilterBarProps {
   aggregations: Aggregations;
   /** フィルター変更時のコールバック */
   onFilterChange: (filters: FilterState) => void;
+  /** フィルターバー表示切り替え時のコールバック */
+  onToggleVisibility?: () => void;
+}
+
+/**
+ * UpdateDetailコンポーネントのProps
+ */
+export interface UpdateDetailProps {
+  /** 更新情報（詳細） */
+  item: UpdateItem;
+  /** 参照リンクを表示するか */
+  showReferenceLink?: boolean;
+}
+
+/**
+ * ページレイアウト設定
+ */
+export interface PageLayoutConfig {
+  /** グリッドレイアウトの列数（2列固定） */
+  columns: 2;
+  /** 一覧後に詳細を表示するか */
+  showDetail: boolean;
+  /** 詳細セクションでurlフィールドを参照リンクとして表示 */
+  showReferenceLinks: boolean;
 }
 
 /**
@@ -337,6 +363,16 @@ export const DEFAULT_FILTER_STATE: FilterState = {
   dateFrom: null,
   dateTo: null,
   searchQuery: '',
+  isFilterVisible: true,
+};
+
+/**
+ * デフォルトのページレイアウト設定
+ */
+export const DEFAULT_PAGE_LAYOUT: PageLayoutConfig = {
+  columns: 2,
+  showDetail: true,
+  showReferenceLinks: true,
 };
 
 /**

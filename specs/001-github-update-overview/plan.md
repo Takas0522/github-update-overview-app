@@ -9,6 +9,13 @@
 
 日本語話者向けにGitHubの更新情報をわかりやすく表示・共有するためのWebアプリケーション。Markdownファイルベースで更新情報を管理し、印刷可能なプレゼンテーション形式（16:9/4:3）で提供する。Next.js App Routerを使用した静的サイト生成により、GitHub Pagesでホスティングする。
 
+### 最新の変更（2026-01-22更新）
+
+1. **一覧と詳細の統合表示**: 従来の一覧ページと詳細ページを分離せず、同一ページで一覧表示後に各更新情報の詳細を連続表示
+2. **レイアウト変更**: 一覧カードを3列から2列グリッドレイアウトに変更
+3. **参照リンク表示**: UpdateDetailコンポーネント内でurl フィールドがある場合、参照リンクとして表示
+4. **フィルター表示切り替え**: FilterBarコンポーネントに表示/非表示を切り替える機能を追加
+
 ## Technical Context
 
 **Language/Version**: TypeScript 5.x, Node.js 20 LTS  
@@ -73,9 +80,7 @@ github-update-overview-app/
 ├── src/
 │   ├── app/                     # Next.js App Router
 │   │   ├── layout.tsx           # ルートレイアウト
-│   │   ├── page.tsx             # 一覧ページ（/）
-│   │   ├── [slug]/
-│   │   │   └── page.tsx         # 詳細ページ（/[slug]）
+│   │   ├── page.tsx             # 一覧＋詳細統合ページ（/）
 │   │   └── print/
 │   │       └── page.tsx         # 印刷用ページ（/print）
 │   ├── components/
@@ -83,9 +88,10 @@ github-update-overview-app/
 │   │   │   ├── Card.tsx
 │   │   │   ├── Badge.tsx
 │   │   │   └── Button.tsx
-│   │   ├── UpdateCard.tsx       # 更新情報カード（SHORT/LONG対応）
-│   │   ├── UpdateList.tsx       # 更新情報一覧
-│   │   ├── FilterBar.tsx        # フィルター・検索バー
+│   │   ├── UpdateCard.tsx       # 更新情報カード（SHORT/LONG対応、2列レイアウト）
+│   │   ├── UpdateList.tsx       # 更新情報一覧（2列グリッド）
+│   │   ├── UpdateDetail.tsx     # 更新情報詳細（本文表示、参照リンク含む）
+│   │   ├── FilterBar.tsx        # フィルター・検索バー（表示切り替え機能付き）
 │   │   ├── PrintLayout.tsx      # 印刷レイアウト
 │   │   └── PrintPreview.tsx     # 印刷プレビュー
 │   ├── lib/

@@ -11,9 +11,7 @@ export default async function PrintPage({ searchParams }: PrintPageProps) {
 
   // Filter by IDs if provided in query params
   const selectedIds = params.ids ? params.ids.split(',') : null;
-  const updates = selectedIds
-    ? allUpdates.filter((u) => selectedIds.includes(u.slug))
-    : allUpdates;
+  const updates = selectedIds ? allUpdates.filter((u) => selectedIds.includes(u.slug)) : allUpdates;
 
   const aspectRatio = params.aspectRatio || '16:9';
 

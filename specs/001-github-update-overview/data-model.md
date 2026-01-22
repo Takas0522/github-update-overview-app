@@ -103,21 +103,58 @@
 
 #### Fields
 
-| Field       | Type         | Default | Description                     |
-| ----------- | ------------ | ------- | ------------------------------- |
-| updateTypes | UpdateType[] | []      | 選択中のupdateType（空=全選択） |
-| tags        | string[]     | []      | 選択中のタグ（空=全選択）       |
-| dateFrom    | Date \| null | null    | 日付範囲の開始日                |
-| dateTo      | Date \| null | null    | 日付範囲の終了日                |
-| searchQuery | string       | ""      | 検索キーワード                  |
-| page        | number       | 1       | 現在のページ番号                |
-| pageSize    | number       | 20      | 1ページあたりの表示件数         |
+| Field           | Type         | Default | Description                     |
+| --------------- | ------------ | ------- | ------------------------------- |
+| updateTypes     | UpdateType[] | []      | 選択中のupdateType（空=全選択） |
+| tags            | string[]     | []      | 選択中のタグ（空=全選択）       |
+| dateFrom        | Date \| null | null    | 日付範囲の開始日                |
+| dateTo          | Date \| null | null    | 日付範囲の終了日                |
+| searchQuery     | string       | ""      | 検索キーワード                  |
+| page            | number       | 1       | 現在のページ番号                |
+| pageSize        | number       | 20      | 1ページあたりの表示件数         |
+| isFilterVisible | boolean      | true    | フィルターバーの表示/非表示状態 |
 
 #### Validation Rules
 
 - `dateFrom`が`dateTo`より後の場合はエラー
 - `page`は1以上
 - `pageSize`は10, 20, 50のいずれか
+
+---
+
+### 6. PageLayout（ページレイアウト）
+
+一覧ページのレイアウト構成。
+
+#### Fields
+
+| Field              | Type    | Default | Description                                         |
+| ------------------ | ------- | ------- | --------------------------------------------------- |
+| columns            | number  | 2       | グリッドレイアウトの列数（2列固定）                 |
+| showDetail         | boolean | true    | 一覧後に詳細を表示するか                            |
+| showReferenceLinks | boolean | true    | 詳細セクションでurlフィールドを参照リンクとして表示 |
+
+#### Layout Structure
+
+```
+[フィルターバー] (表示/非表示切り替え可能)
+
+[一覧セクション - 2列グリッド]
+  [カード1] [カード2]
+  [カード3] [カード4]
+  ...
+
+[詳細セクション]
+  [更新情報1の詳細]
+    - タイトル
+    - 日付、updateType、タグ
+    - 本文 (htmlContent)
+    - 画像 (imageフィールドがあれば)
+    - 参照リンク (urlフィールドがあれば)
+
+  [更新情報2の詳細]
+  ...
+```
 
 ---
 
@@ -202,16 +239,16 @@ content/updates/{YYYY-MM-DD}-{slug}.md
 
 ```yaml
 ---
-title: "Azure OpenAI GPT-4 パブリックプレビュー開始"
-date: "2026-01-22"
-updateType: "PUBLIC_PREVIEW"
-displayType: "SHORT"
-url: "https://azure.microsoft.com/updates/..."
+title: 'Azure OpenAI GPT-4 パブリックプレビュー開始'
+date: '2026-01-22'
+updateType: 'PUBLIC_PREVIEW'
+displayType: 'SHORT'
+url: 'https://azure.microsoft.com/updates/...'
 tags:
-  - "Azure"
-  - "AI"
-  - "OpenAI"
-image: "./images/gpt4-preview.png"
+  - 'Azure'
+  - 'AI'
+  - 'OpenAI'
+image: './images/gpt4-preview.png'
 ---
 ここにMarkdown本文を記載...
 ```

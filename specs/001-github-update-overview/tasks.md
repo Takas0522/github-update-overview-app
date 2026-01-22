@@ -67,10 +67,10 @@
 
 ### Implementation for User Story 1
 
-- [x] T020 [US1] Create UpdateCard component with updateType color/icon in `src/components/UpdateCard.tsx`
-- [x] T021 [US1] Create UpdateList component in `src/components/UpdateList.tsx`
+- [x] T020 [US1] Create UpdateCard component with updateType color/icon in `src/components/UpdateCard.tsx` (2列グリッド対応)
+- [x] T021 [US1] Create UpdateList component with 2-column grid layout in `src/components/UpdateList.tsx`
 - [x] T022 [US1] Create empty state component in `src/components/EmptyState.tsx`
-- [x] T023 [US1] Implement list page (/) with SSG in `src/app/page.tsx`
+- [x] T023 [US1] Implement unified list+detail page (/) with SSG in `src/app/page.tsx`
 - [x] T024 [US1] Add date descending sort and updateType visual differentiation
 - [x] T025 [US1] Add long title wrapping support (FR-008-1)
 - [x] T026 [US1] Add aria-labels and keyboard navigation to UpdateCard
@@ -87,12 +87,13 @@
 
 ### Implementation for User Story 2
 
-- [x] T027 [US2] Create FilterContext for filter state management in `src/lib/FilterContext.tsx`
+- [x] T027 [US2] Create FilterContext with isFilterVisible state in `src/lib/FilterContext.tsx`
 - [x] T028 [US2] Create FilterBar component with updateType filter in `src/components/FilterBar.tsx`
 - [x] T029 [US2] Add tag filter to FilterBar
 - [x] T030 [US2] Add date range filter (dateFrom, dateTo) to FilterBar
 - [x] T031 [US2] Add keyword search to FilterBar
-- [x] T032 [US2] Integrate FilterBar with list page in `src/app/page.tsx`
+- [x] T031a [US2] Add FilterBar visibility toggle button with onToggleVisibility callback
+- [x] T032 [US2] Integrate FilterBar with unified list+detail page in `src/app/page.tsx`
 - [x] T033 [US2] Sync filter state with URL query parameters using useSearchParams
 - [x] T034 [US2] Add "no results" message when filter returns empty
 - [x] T035 [US2] Add date validation (dateFrom <= dateTo)
@@ -104,9 +105,9 @@
 
 ## Phase 5: User Story 3 - 更新情報の詳細表示 (Priority: P3)
 
-**Goal**: 更新情報の詳細（Markdown本文）を確認できる
+**Goal**: 一覧表示後に各更新情報の詳細（Markdown本文）を同一ページで確認できる
 
-**Independent Test**: カードをクリックして詳細ページに遷移し、Markdownが正しくHTMLレンダリングされることを確認
+**Independent Test**: 同一ページで一覧表示後に詳細が連続表示され、Markdownが正しくHTMLレンダリングされることを確認
 
 ### Implementation for User Story 3
 
@@ -114,14 +115,13 @@
 - [x] T038 [US3] Add syntax highlighting for code blocks using rehype-highlight
 - [x] T039 [US3] Configure external links to open in new tab (target="\_blank")
 - [x] T040 [US3] Add image display with fallback for LONG type
-- [x] T041 [US3] Create detail page ([slug]) with SSG in `src/app/[slug]/page.tsx`
-- [x] T042 [US3] Add generateStaticParams for all slugs
-- [x] T043 [US3] Add prev/next navigation between updates
-- [x] T044 [US3] Add back to list link
+- [x] T040a [US3] Add reference link display when url field exists (showReferenceLink prop)
+- [x] T041 [US3] Integrate UpdateDetail components in unified page in `src/app/page.tsx`
+- [x] T042 [US3] Display multiple UpdateDetail components sequentially after UpdateList
+- [x] T043 [US3] Add smooth scroll behavior for detail sections
+- [x] T044 [US3] Add "Back to Top" link for navigation
 
-**Checkpoint**: ✅ User Story 3完了 - 詳細ページでMarkdown本文が表示される
-
-**Checkpoint**: User Story 3完了 - 詳細ページでMarkdown本文が表示される
+**Checkpoint**: ✅ User Story 3完了 - 同一ページで一覧後に詳細が連続表示される
 
 ---
 
@@ -157,13 +157,13 @@
 
 ### Implementation for User Story 5
 
-- [ ] T056 [US5] Add responsive breakpoints to UpdateList (grid columns)
-- [ ] T057 [US5] Add responsive styles to UpdateCard
-- [ ] T058 [US5] Add responsive styles to FilterBar (collapsible on mobile)
+- [ ] T056 [US5] Add responsive breakpoints to UpdateList (mobile: 1列, tablet+: 2列)
+- [ ] T057 [US5] Add responsive styles to UpdateCard for 2-column grid
+- [ ] T058 [US5] Add responsive styles to FilterBar (collapsible on mobile, preserve toggle state)
 - [ ] T059 [US5] Add responsive styles to UpdateDetail
 - [ ] T060 [US5] Add responsive navigation/header
-- [ ] T061 [US5] Test and adjust tablet layout (768-1279px)
-- [ ] T062 [US5] Test and adjust mobile layout (767px以下)
+- [ ] T061 [US5] Test and adjust tablet layout 2-column grid (768-1279px)
+- [ ] T062 [US5] Test and adjust mobile 1-column layout (767px以下)
 
 **Checkpoint**: User Story 5完了 - 全デバイスで適切に表示される
 
@@ -233,13 +233,13 @@
 
 ### User Story Dependencies
 
-| Story                | Depends On                       | Can Start After       |
-| -------------------- | -------------------------------- | --------------------- |
-| US1 (一覧表示)       | Foundational                     | Phase 2               |
-| US2 (フィルタリング) | US1 (UpdateListを拡張)           | Phase 3               |
-| US3 (詳細表示)       | Foundational                     | Phase 2 (US1と並列可) |
-| US4 (印刷)           | US1, US3 (カード/詳細データ必要) | Phase 3, 5            |
-| US5 (レスポンシブ)   | US1, US2 (レイアウト対象)        | Phase 4               |
+| Story                | Depends On                               | Can Start After           |
+| -------------------- | ---------------------------------------- | ------------------------- |
+| US1 (一覧表示)       | Foundational                             | Phase 2                   |
+| US2 (フィルタリング) | US1 (UpdateListを拡張)                   | Phase 3                   |
+| US3 (詳細表示)       | US1 (同一ページに統合)                   | Phase 3 (US1完了後)       |
+| US4 (印刷)           | US1, US3 (カード/詳細データ必要)         | Phase 3, 5                |
+| US5 (レスポンシブ)   | US1, US2, US3 (2列レイアウト対応)        | Phase 5                   |
 
 ### Parallel Opportunities
 
@@ -251,10 +251,11 @@ Phase 2 (Foundational):
   T010 → [T011, T012, T013, T014, T015, T016, T017, T018] → T019
 
 Phase 3+ (User Stories):
-  US1とUS3は並列実行可能（異なるページ）
-  US2はUS1完了後に開始
+  US1は独立して実装可能（MVP）
+  US2はUS1完了後に開始（同一ページを拡張）
+  US3はUS1完了後に開始（同一ページに詳細を統合）
   US4はUS1, US3完了後に開始
-  US5は他ストーリーのUI完成後に適用
+  US5は他ストーリーのUI完成後に適用（2列レイアウト対応）
 ```
 
 ---
@@ -315,20 +316,20 @@ Task: T019 "Create data fetching utilities"
 
 ### Task Count Summary
 
-| Phase     | Tasks  | Description         |
-| --------- | ------ | ------------------- |
-| Phase 1   | 9      | Setup               |
-| Phase 2   | 10     | Foundational        |
-| Phase 3   | 7      | US1: 一覧表示       |
-| Phase 4   | 10     | US2: フィルタリング |
-| Phase 5   | 8      | US3: 詳細表示       |
-| Phase 6   | 11     | US4: 印刷           |
-| Phase 7   | 7      | US5: レスポンシブ   |
-| Phase 8   | 5      | Performance         |
-| Phase 9   | 6      | Accessibility       |
-| Phase 10  | 5      | CI/CD               |
-| Phase 11  | 5      | Polish              |
-| **Total** | **83** |                     |
+| Phase     | Tasks  | Description                     |
+| --------- | ------ | ------------------------------- |
+| Phase 1   | 9      | Setup                           |
+| Phase 2   | 10     | Foundational                    |
+| Phase 3   | 7      | US1: 一覧表示（2列レイアウト）  |
+| Phase 4   | 11     | US2: フィルタリング（表示切替） |
+| Phase 5   | 9      | US3: 詳細表示（統合・参照リンク）|
+| Phase 6   | 11     | US4: 印刷                       |
+| Phase 7   | 7      | US5: レスポンシブ               |
+| Phase 8   | 5      | Performance                     |
+| Phase 9   | 6      | Accessibility                   |
+| Phase 10  | 5      | CI/CD                           |
+| Phase 11  | 5      | Polish                          |
+| **Total** | **85** |                                 |
 
 ---
 

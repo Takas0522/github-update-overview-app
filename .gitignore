@@ -1,0 +1,9 @@
+# テンポラリファイル
+temp/
+
+# 出力ファイル
+output/
+
+# OS
+.DS_Store
+Thumbs.db

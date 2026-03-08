@@ -1,0 +1,21 @@
+{
+  "name": "GitHub Update Overview App",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "github.copilot",
+        "github.copilot-chat",
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.dotnet-interactive-vscode"
+      ],
+      "settings": {
+        "chat.promptFilesRecommendations": true
+      }
+    }
+  },
+  "postCreateCommand": "dotnet tool restore",
+  "remoteUser": "vscode"
+}

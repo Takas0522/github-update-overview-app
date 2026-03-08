@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
-  <rect width="200" height="200" fill="#d1fae5"/>
-  <path d="M100 50l-15 45h-47l38 28-15 46 39-28 39 28-15-46 38-28h-47z" fill="#10b981" stroke="#059669" stroke-width="2"/>
-  <text x="100" y="180" font-family="Arial" font-size="14" fill="#047857" text-anchor="middle">Available</text>
-</svg>
